@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC</title>
+
+    <!-- Fonte Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <main class="page">
+        <section class="imc-shell">
+            <div class="imc-layout">
+
+                <!-- COLUNA ESQUERDA: FORMULÁRIO -->
+                <div class="imc-main">
+                    <header class="imc-header">
+                        <h1>Calcule seu IMC</h1>
+                        <p class="subtitle">
+                            Insira seu peso e altura para calcular o índice de massa corporal e visualizar sua classificação.
+                        </p>
+                    </header>
+
+                    <!-- Não enviar formulário, só usar com JS -->
+                    <form class="imc-form" onsubmit="return false;">
+                        <div class="inputs-grid">
+
+                            <!-- PESO -->
+                            <div class="field">
+                                <label for="peso">Peso (kg)</label>
+                                <div class="input-wrapper">
+                                    <!-- Slot de ícone (pode trocar depois) -->
+                                    <span class="field-icon" aria-hidden="true">⚖️</span>
+
+                                    <input
+                                        type="number"
+                                        id="peso"
+                                        placeholder="Ex: 70.5"
+                                        step="0.1"
+                                        min="0"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- ALTURA -->
+                            <div class="field">
+                                <label for="altura">Altura (m)</label>
+                                <div class="input-wrapper">
+                                    <span class="field-icon" aria-hidden="true">📏</span>
+
+                                    <input
+                                        type="number"
+                                        id="altura"
+                                        placeholder="Ex: 1.68"
+                                        step="0.01"
+                                        min="0"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOTÃO -->
+                        <button id="btn-calcular" class="btn-primary">
+                            Calcular meu IMC
+                        </button>
+
+                        <!-- ERRO -->
+                        <p id="erro" class="mensagem-erro"></p>
+
+                        <!-- RESULTADOS -->
+                        <section class="resultado-card">
+                            <p>
+                                <span class="resultado-label">Seu IMC é:</span>
+                                <span id="resultado-imc" class="resultado-valor">--</span>
+                            </p>
+                            <p>
+                                <span class="resultado-label">Classificação:</span>
+                                <span id="resultado-classificacao" class="classificacao">--</span>
+                            </p>
+                        </section>
+                    </form>
+                </div>
+
+                <!-- COLUNA DIREITA: TABELA DE REFERÊNCIA -->
+                <aside class="imc-aside">
+                    <header class="aside-header">
+                        <div class="aside-icon" aria-hidden="true">💡</div>
+                        <div>
+                            <h2>Tabela de referência</h2>
+                            <p>Compare seu resultado com as faixas de IMC recomendadas.</p>
+                        </div>
+                    </header>
+
+                    <div class="aside-card">
+                        <table class="imc-table">
+                            <thead>
+                                <tr>
+                                    <th>Faixa de IMC</th>
+                                    <th>Classificação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Abaixo de 18,5</td>
+                                    <td>Abaixo do peso</td>
+                                </tr>
+                                <tr>
+                                    <td>18,5 a 24,9</td>
+                                    <td>Peso normal</td>
+                                </tr>
+                                <tr>
+                                    <td>25,0 a 29,9</td>
+                                    <td>Sobrepeso</td>
+                                </tr>
+                                <tr>
+                                    <td>30,0 a 34,9</td>
+                                    <td>Obesidade grau I</td>
+                                </tr>
+                                <tr>
+                                    <td>35,0 a 39,9</td>
+                                    <td>Obesidade grau II</td>
+                                </tr>
+                                <tr>
+                                    <td>40,0 ou mais</td>
+                                    <td>Obesidade grau III</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <p class="aside-note">
+                            Esta calculadora é apenas uma referência. Para avaliação completa, consulte um profissional de saúde.
+                        </p>
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- JavaScript -->
+    <script src="calculadora-imc.js"></script>
+</body>
+</html>
